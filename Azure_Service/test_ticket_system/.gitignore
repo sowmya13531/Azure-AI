@@ -1,0 +1,44 @@
+# ---- Secrets and local configuration ----------------------------------------
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+**/local.settings.json
+**/local.settings.*.json
+
+# ---- Python ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+**/.venv/
+venv/
+**/venv/
+env/
+**/env/
+
+# ---- Azure Functions ---------------------------------------------------------
+bin/
+obj/
+appsettings.json
+.python_packages/
+
+# ---- Local vector database ----------------------------------------------------
+data/chroma/
+
+# ---- Generated artefacts -----------------------------------------------------
+durable-app/agents/
+durable-app/tools/
+durable-app/services/
+durable-app/prompts/
+durable-app/output/
+durable-app/schemas/
+
+# ---- Editors and OS ----------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
