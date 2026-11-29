@@ -1,0 +1,42 @@
+# ---- SECRETS - never commit these -------------------------------------------
+.env
+durable-app/local.settings.json
+
+# ---- Python ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ---- Azure Functions ---------------------------------------------------------
+bin/
+obj/
+appsettings.json
+.python_packages/
+
+# ---- Local vector database ----------------------------------------------------
+# ChromaDB storage. Rebuilt any time with: python scripts/ingest_kb.py
+data/chroma/
+
+# ---- Generated artefacts -----------------------------------------------------
+# durable-app/<pkg>/ are COPIES made by scripts/sync_packages.py so the shared
+# packages ship with the Function App. Never edit them; never commit them.
+durable-app/agents/
+durable-app/tools/
+durable-app/services/
+durable-app/prompts/
+durable-app/output/
+durable-app/schemas/
+
+# Your KB source PDFs. Uncomment if they contain anything you would not want in
+# version control.
+# kb/*.pdf
+
+# ---- Editors and OS ----------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

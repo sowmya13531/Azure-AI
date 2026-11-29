@@ -1,0 +1,14 @@
+# ticket-api dependencies
+#
+# fastapi         - the web framework (routing, validation, automatic /docs page)
+# uvicorn         - the ASGI server that listens on the port
+# pydantic        - request/response models; also what makes the Swagger examples real
+# requests        - calls the Durable Functions app to start and poll the workflow
+# python-multipart - REQUIRED by FastAPI for UploadFile / multipart form data
+#                    (POST /kb/upload). FastAPI raises at import time without it.
+
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0
+requests>=2.32.0
+python-multipart>=0.0.9

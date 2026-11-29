@@ -1,0 +1,33 @@
+{
+  "version": "2.0",
+
+  "logging": {
+    "applicationInsights": {
+      "samplingSettings": {
+        "isEnabled": true,
+        "excludedTypes": "Request"
+      }
+    },
+    "logLevel": {
+      "Function": "Information",
+      "DurableTask.Core": "Warning",
+      "Host.Triggers.DurableTask": "Information"
+    }
+  },
+
+  "extensions": {
+    "durableTask": {
+      "hubName": "ticketkb",
+
+      "storageProvider": {
+        "type": "azureManaged",
+        "connectionStringName": "DURABLE_TASK_SCHEDULER_CONNECTION_STRING"
+      }
+    }
+  },
+
+  "extensionBundle": {
+    "id": "Microsoft.Azure.Functions.ExtensionBundle",
+    "version": "[4.*, 5.0.0)"
+  }
+}

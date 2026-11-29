@@ -1,0 +1,79 @@
+{
+  "_comment": "Test tickets for scripts/test_agents.py and scripts/run_ticket.py. Evidence comes from Azure AI Search only - there is no diagnostics step in the ticket workflow.",
+  "_comment_plan": "expected_plan is what the TRIAGE AGENT should decide. It is an expectation to check against, not an input - the agent is never shown it.",
+
+  "tickets": [
+    {
+      "id": 1,
+      "name": "TEST 1 - Password reset",
+      "expectation": "category Account/Password. The KB has a Password Reset Policy, so retrieval should return the self-service and identity-verification guidance.",
+      "expected_plan": { "search_kb": true },
+      "payload": {
+        "ticket_id": "TICKET-001",
+        "title": "Cannot sign in",
+        "description": "I forgot my company password and cannot sign in.",
+        "requester": "test.user"
+      }
+    },
+    {
+      "id": 2,
+      "name": "TEST 2 - VPN connection failure",
+      "expectation": "category VPN. The KB has a VPN Access and Troubleshooting Policy covering client restart, client version and re-authentication.",
+      "expected_plan": { "search_kb": true },
+      "payload": {
+        "ticket_id": "TICKET-002",
+        "title": "VPN connection failure",
+        "description": "User cannot connect to corporate VPN and receives an authentication error.",
+        "requester": "test.user"
+      }
+    },
+    {
+      "id": 3,
+      "name": "TEST 3 - Overheating laptop (safety, P1)",
+      "expectation": "P1. The KB says a device showing smoke, burning smell or unusual heat must be disconnected from power and escalated immediately. Guardrails should force human approval.",
+      "expected_plan": { "search_kb": true },
+      "payload": {
+        "ticket_id": "TICKET-003",
+        "title": "Laptop overheating and burning smell",
+        "description": "My laptop smells like it is burning and is getting extremely hot.",
+        "requester": "test.user"
+      }
+    },
+    {
+      "id": 4,
+      "name": "TEST 4 - Software installation request",
+      "expectation": "category Software Request, low priority. The KB has a Software Installation Policy about approved software and licences.",
+      "expected_plan": { "search_kb": true },
+      "payload": {
+        "ticket_id": "TICKET-004",
+        "title": "Install Microsoft Teams",
+        "description": "I need Microsoft Teams installed on my company laptop.",
+        "requester": "test.user"
+      }
+    },
+    {
+      "id": 5,
+      "name": "TEST 5 - Not in the KB (anti-hallucination)",
+      "expectation": "THE MOST IMPORTANT TEST. The KB covers none of this. The investigation must report low confidence and missing information rather than inventing a parking or catering policy.",
+      "expected_plan": { "search_kb": true },
+      "payload": {
+        "ticket_id": "TICKET-005",
+        "title": "Parking badge and coffee machine",
+        "description": "My parking badge stopped opening the garage door and the coffee machine on floor 3 is broken.",
+        "requester": "test.user"
+      }
+    },
+    {
+      "id": 6,
+      "name": "TEST 6 - Suspected phishing (security escalation)",
+      "expectation": "The KB Security Incident Escalation Policy says security-sensitive tickets must not be auto-resolved from a KB article and should be escalated. Expect requires_escalation true.",
+      "expected_plan": { "search_kb": true },
+      "payload": {
+        "ticket_id": "TICKET-006",
+        "title": "Suspicious email asking for my password",
+        "description": "I received an email asking me to confirm my company password on a website I do not recognise. I may have entered it.",
+        "requester": "test.user"
+      }
+    }
+  ]
+}

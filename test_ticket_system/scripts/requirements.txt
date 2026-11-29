@@ -1,0 +1,19 @@
+# Dependencies for the local scripts, agents and tools.
+#
+# openai                 Microsoft Foundry client - chat + embeddings
+# azure-search-documents Azure AI Search - the vector store
+# azure-storage-blob     source PDF storage
+# pypdf                  PDF text extraction
+# pydantic               structured, validated agent outputs
+# python-dotenv          loads .env
+# requests               HTTP calls to the diagnostics service and the workflow
+#
+# Azure AI Search is the ONLY vector store - no local vector database.
+
+openai>=1.55.0
+azure-search-documents>=11.5.2
+azure-storage-blob>=12.23.0
+pypdf>=5.0.0
+pydantic>=2.7.0
+python-dotenv>=1.0.0
+requests>=2.32.0

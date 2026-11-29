@@ -1,0 +1,8 @@
+{
+  "_comment": "The simplest request body. POST to http://localhost:7071/api/tickets",
+  "_comment_shape": "Either {title, description} or a single {text} field works.",
+  "ticket_id": "TICKET-001",
+  "title": "VPN connection failure",
+  "description": "User cannot connect to corporate VPN and receives an authentication error.",
+  "requester": "test.user"
+}

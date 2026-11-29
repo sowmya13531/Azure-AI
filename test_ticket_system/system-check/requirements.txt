@@ -1,0 +1,9 @@
+# system-check-service dependencies
+#
+# fastapi  - the web framework (routing, validation, automatic /docs page)
+# uvicorn  - the ASGI server that actually listens on a TCP port
+# pydantic - data validation; FastAPI uses it for request/response models
+
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0

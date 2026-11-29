@@ -1,0 +1,23 @@
+# Durable Functions app dependencies.
+#
+# DO NOT remove azure-functions or azure-functions-durable - the host needs them.
+#
+# azure-functions          the Python worker library
+# azure-functions-durable  DFApp, orchestration context, RetryOptions
+# openai                   Microsoft Foundry client (chat + embeddings)
+# azure-search-documents   Azure AI Search - the vector store
+# azure-storage-blob       source PDF storage for KB ingestion
+# pypdf                    PDF text extraction inside the extract_pdf activity
+# pydantic                 structured, validated agent outputs
+# requests                 calls the FastAPI diagnostics service
+#
+# Azure AI Search is the ONLY vector store - no local vector database.
+
+azure-functions>=1.21.0
+azure-functions-durable>=1.2.10
+openai>=1.55.0
+azure-search-documents>=11.5.2
+azure-storage-blob>=12.23.0
+pypdf>=5.0.0
+pydantic>=2.7.0
+requests>=2.32.0
